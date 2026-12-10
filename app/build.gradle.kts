@@ -3,18 +3,35 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
 android {
     namespace = "com.example.selectivecallforwarder"
     compileSdk = 35
+
     defaultConfig {
         applicationId = "com.example.selectivecallforwarder"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "0.1.1"
     }
-    buildFeatures { compose = true }
+
+    // Keep Java and Kotlin bytecode targets aligned. Without this, AGP's
+    // Java default (1.8) conflicts with Kotlin's target (17) and compilation fails.
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    buildFeatures {
+        compose = true
+    }
 }
+
 dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.10.0")
